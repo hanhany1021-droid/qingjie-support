@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  --paper: #fafbf9;
+  --ink: #132a2e;
+  --body: #465a5c;
+  --green: #06735f;
+  --line: #d7e1de;
+  --tint: #e4f2ec;
+  font: 100%/1.78 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; width: min(92%, 63rem); color: var(--body); background: var(--paper); }
+h1, h2, dt, summary, strong, .brand { color: var(--ink); }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2, summary { text-wrap: balance; }
+p, dd { text-wrap: pretty; }
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+a:hover { text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; border-radius: .25rem; }
+header, nav, .brand, footer, .guide h2 { display: flex; align-items: center; }
+header, footer { justify-content: space-between; gap: 1rem; }
+header { padding: 1.3rem 0 1.55rem; }
+nav { gap: clamp(.9rem, 3vw, 2.2rem); font-size: .93rem; }
+nav a, .brand { text-decoration: none; }
+nav a { color: var(--body); padding: .5rem 0; }
+nav [aria-current] { color: var(--green); font-weight: 650; }
+.brand { font-size: 1.25rem; font-weight: 700; gap: .35rem; }
+.brand img { margin-left: -.3rem; }
+.hero {
+  display: grid; grid-template-columns: 1.25fr 1fr; align-items: center;
+  gap: 1.5rem; border-radius: 1.6rem; padding: clamp(1.4rem, 5.5vw, 4rem);
+  background: radial-gradient(ellipse at 90% 25%, #c4eedf, transparent 66%), var(--tint);
+}
+.eyebrow { color: var(--green); font-size: .92rem; font-weight: 600; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.25rem); line-height: 1.23; margin: .7rem 0 1.15rem; }
+h2 { font-size: 1.38rem; line-height: 1.45; }
+.jump { display: inline-block; margin-top: 1.1rem; font-weight: 600; text-decoration: none; }
+.demo { display: block; width: min(100%, 21rem); margin: auto; filter: drop-shadow(0 14px 20px #0b4c4233); }
+.guide, .rows, .faq, footer, .policy article { padding: 2.7rem clamp(.25rem, 3vw, 2.25rem); }
+.guide { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+.guide h2 { flex-wrap: wrap; gap: .7rem; padding-bottom: .2rem; }
+article p { margin-top: .7rem; }
+kbd { font: 550 .88em/1.4 -apple-system, BlinkMacSystemFont, sans-serif; white-space: nowrap; color: var(--ink); }
+h2 kbd { padding: .18rem .6rem; font-size: 1rem; border-radius: .5rem; color: var(--green); background: var(--tint); }
+.rows, .faq, footer { border-top: 1px solid var(--line); }
+.rows { scroll-margin-top: 1rem; }
+dl { display: grid; grid-template-columns: 8rem auto; gap: 1rem 2rem; margin-top: 1.25rem; }
+dt { font-weight: 600; }
+.faq h2 { margin-bottom: .7rem; }
+details + details { border-top: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; padding: .85rem 0; font-weight: 550; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 400 1.45rem/1 sans-serif; color: var(--green); }
+details[open] summary::after { content: "−"; }
+details p { max-width: 48rem; padding-bottom: 1rem; }
+footer { font-size: .93rem; }
+footer h2 { font-size: 1.1rem; margin-bottom: .3rem; }
+footer a { overflow-wrap: anywhere; }
+.policy { max-width: 50rem; margin: 0 auto; }
+.policy .hero { display: block; padding: clamp(1.45rem, 4vw, 2.6rem); }
+.policy h1 { font-size: clamp(2rem, 4vw, 2.5rem); }
+.policy article h2:not(:first-child) { margin-top: 2rem; }
+@media (max-width: 44rem) {
+  body { width: min(91%, 35rem); }
+  header { padding: .8rem 0 1rem; }
+  .brand img { width: 41px; height: 41px; }
+  nav { font-size: .87rem; }
+  .hero, .guide, dl { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 1rem; border-radius: 1.1rem; }
+  h1 { font-size: clamp(1.65rem, 7.6vw, 2.3rem); }
+  .demo { width: min(95%, 16rem); }
+  .guide, .rows, .faq, footer, .policy article { padding-block: 2rem; }
+  dl { gap: .18rem; }
+  dt:not(:first-child) { margin-top: .8rem; }
+  footer { flex-direction: column; align-items: flex-start; gap: .5rem; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --paper: #0e1b1e; --ink: #f2faf8; --body: #c3d6d3; --green: #80ebc9; --line: #2d4245; --tint: #1a3334; }
+  .hero { background: radial-gradient(ellipse at 90% 25%, #1d534d, transparent 66%), var(--tint); }
+}
